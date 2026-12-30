@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>כיווצתי ונושעתי</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #0b0b0f;
+    color: #ffffff;
+    font-family: "Segoe UI", "Arial", sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 20px 14px 60px;
+  }
+  .wrap { width: 100%; max-width: 560px; }
+  .logo { width: 100%; display: block; }
+  .intro {
+    background: #17171f;
+    border: 1px solid #2a2a36;
+    border-radius: 20px;
+    padding: 18px 20px;
+    line-height: 1.75;
+    font-size: 1rem;
+    text-align: right;
+    margin: 6px 0 26px;
+  }
+  .intro .hi { color: #ff2d8a; font-weight: 800; font-size: 1.1rem; }
+  .intro .cta { color: #9be12b; font-weight: 700; margin: 10px 0 0; }
+  .block { margin: 0 0 30px; }
+  .title { width: 100%; display: block; margin-bottom: 10px; }
+  .desc {
+    background: #17171f;
+    border: 1px solid #2a2a36;
+    border-radius: 14px;
+    padding: 12px 14px;
+    line-height: 1.75;
+    font-size: .95rem;
+    white-space: pre-line;
+    margin-bottom: 14px;
+  }
+  .month {
+    grid-column: 1 / -1;
+    color: #9be12b;
+    font-weight: 800;
+    font-size: 1rem;
+    margin: 8px 0 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 9px;
+  }
+  .day {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 1.5px solid #ffffff;
+    background: transparent;
+    color: #ffffff;
+    font-size: .72rem;
+    line-height: 1.25;
+    padding: 2px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+    transition: transform .15s, background .2s;
+    font-family: inherit;
+  }
+  .day:active { transform: scale(.92); }
+  .day.on {
+    background: #ff2d8a;
+    border-color: #ff2d8a;
+    box-shadow: 0 0 10px rgba(255, 45, 138, .6);
+  }
+  .icons {
+    display: flex;
+    justify-content: space-between;
+    margin: 4px 0 26px;
+  }
+  .icon {
+    width: 56px; height: 56px;
+    background-image: url("icons.png");
+    background-size: 300% 300%;
+    border-radius: 12px;
+    opacity: .9;
+  }
+  .panel {
+    background: #17171f;
+    border: 1px solid #2a2a36;
+    border-radius: 20px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .panel .info { flex: 1; text-align: center; }
+  .panel h2 { margin: 0 0 12px; font-size: 1.2rem; color: #9be12b; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-size: .9rem; }
+  .bar-row .lbl { width: 100px; text-align: right; }
+  .bar-track { flex: 1; height: 14px; background: #2a2a36; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; border-radius: 999px; transition: width .5s; }
+  .bar-row .pct { width: 40px; text-align: left; font-weight: 700; }
+  .total { font-size: 1.4rem; font-weight: 800; color: #ff2d8a; margin: 10px 0 4px; }
+  .cow {
+    width: 120px;
+    height: auto;
+    flex-shrink: 0;
+    animation: bounce 1s infinite ease-in-out;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: scaleX(-1) translateY(0); }
+    50% { transform: scaleX(-1) translateY(-8px); }
+  }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(120px);
+    background: #ff2d8a;
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 16px;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(255, 45, 138, .45);
+    transition: transform .35s;
+    max-width: 90%;
+    text-align: center;
+    z-index: 10;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="כיווצתי ונושעתי">
+
+    <div class="intro">
+      <div class="hi">היי,</div>
+      <p>אני <b>הדס ראדין</b></p>
+      <p>סיימתי עכשיו קורס מדהים של חיזוק רצפת אגן והצרת היקפים של מיכל שטרן האלופה.</p>
+      <p>וכמוך, ניסיתי לחשוב על דרך שאצליח להטמיע את האימון היומי כדי להגיע אל היעד.</p>
+      <p>בדיוק בשביל זה פיתחתי את האפליקציה היומית ובה סימון אישי להתקדמות.</p>
+      <p class="cta">מוזמנת להתחיל יחד איתי ולהגיע אל היעד!!! 💪</p>
+    </div>
+
+    <div id="root"></div>
+
+    <div class="icons">
+      <div class="icon" style="background-position: 0% 0%"></div>
+      <div class="icon" style="background-position: 50% 0%"></div>
+      <div class="icon" style="background-position: 100% 0%"></div>
+      <div class="icon" style="background-position: 0% 50%"></div>
+      <div class="icon" style="background-position: 100% 50%"></div>
+      <div class="icon" style="background-position: 50% 100%"></div>
+    </div>
+
+    <div class="panel">
+      <img class="cow" src="cow2.png" alt="הפרה">
+      <div class="info">
+        <h2>קצב ההתקדמות שלי</h2>
+        <div id="bars"></div>
+        <div class="total" id="total">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+  const EX = [
+    {
+      id: "hp", name: "היפופרסיב", img: "hipress.png", color: "#ff2d8a",
+      desc: "5 נשימות היפופרסיב בעמידה, ישיבה שכיבה או איך שנח לך:)"
+    },
+    {
+      id: "kg", name: "כיווץ 10 שניות", img: "kegel.png", color: "#9be12b",
+      desc: "עמדי זקוף, הכנסי ברכיים מעט זו מול זו וכווצי את מקרבי הירך, כווצתי את האגן ונשפי החוצה תוך החזקת הבטן 10 שניות\nחזרי על התרגיל 3 פעמים"
+    },
+    {
+      id: "hi", name: "תרגול ירכיים", img: "hips.png", color: "#ff2d8a",
+      desc: "שכבי על הצד התחילי עם הרמה והורדה של הירך לאח\"מ הרמה והורדה כפולה\nואז סובבי את הירך לצד ימין ואז לצד שמאל ואז הרימי באוויר בצורה קפואה כל תנועה 10 פעמים\nאל תשכחי עכשיו לעשות לצד שני, בטוח את רוצה להראות מאוזנת:)"
+    }
+  ];
+  const DAYS = 40;
+  const KEY = "kvetzati-nosha-v2";
+  // Encouragement by stage: the messages get stronger as the 40 days go on
+  const CHEER_STAGES = [
+    { from: 0, msgs: [
+      "יופי! הצעד הראשון תמיד הכי חשוב 💪",
+      "את מתחילה, וזה כבר הישג!",
+      "כל יום שאת מסמנת מקרב אותך ליעד",
+      "הפרה גאה בך! 🐄✨",
+      "ההתחלה נראית מצוין",
+      "עוד יום בכיס, יפה מאוד!",
+      "את מטביעה את הרגל הראשונה בדרך"
+    ]},
+    { from: 10, msgs: [
+      "אלופה!! ההתמדה שלך מרשימה",
+      "את ממש בתוך זה עכשיו 🔥",
+      "איזה כוח רצון!",
+      "הגוף כבר מתחיל להודות לך",
+      "את מוכיחה לעצמך מה את מסוגלת",
+      "רצף יפה, המשיכי ככה!",
+      "כבר רואים תוצאות!"
+    ]},
+    { from: 22, msgs: [
+      "עוד מעט ואת ביעד!",
+      "את חתיכה חזקה, ואין ספק בזה 💖",
+      "כמעט שם, אל תעצרי עכשיו!",
+      "איזה כוח רצון, מדהימה שאת",
+      "כבר לא מדובר בניסיון, זו את!",
+      "הרצף שלך מדבר בעד עצמו 👑",
+      "את בדרך הנכונה לגמרי, תמשיכי!"
+    ]},
+    { from: 33, msgs: [
+      "ממש לקראת הסוף, ואת בשיאך!",
+      "בסוף תהיי חתיכה ומדהימה שאת!",
+      "את על הסף, עוד קצת!",
+      "ההתמדה שלך הפכה לשגרה, זה מדהים 🏆",
+      "היעד כבר בעיניים שלך, ממש ליד!",
+      "אין עצירה עכשיו, רק קדימה!"
+    ]}
+  ];
+  const CHEER_FINAL = "את הגעת!!! 40 יום של התמדה, ואת חתיכה ומדהימה 🎉👑";
+
+  function cheerFor(dayIndex) {
+    if (dayIndex >= DAYS - 1) return CHEER_FINAL;
+    let stage = CHEER_STAGES[0];
+    CHEER_STAGES.forEach(s => { if (dayIndex >= s.from) stage = s; });
+    return stage.msgs[Math.floor(Math.random() * stage.msgs.length)];
+  }
+
+  function heb(n) {
+    const ones = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"];
+    const tens = ["", "י", "כ", "ל", "מ"];
+    if (n === 15) return "טו";
+    if (n === 16) return "טז";
+    let s = "";
+    const t = Math.floor(n / 10), o = n % 10;
+    if (t) s += tens[t];
+    if (o) s += ones[o];
+    return s.length === 1 ? s + "׳" : s.slice(0, -1) + "״" + s.slice(-1);
+  }
+
+  // Load saved state; the start date is fixed the first time the page is opened
+  let store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
+  if (!store.start) {
+    const t = new Date();
+    store.start = [t.getFullYear(), t.getMonth(), t.getDate()];
+  }
+  EX.forEach(ex => { if (!Array.isArray(store[ex.id])) store[ex.id] = Array(DAYS).fill(false); });
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  // Hebrew calendar date for each of the 40 days, starting from the start date
+  const hebFmt = new Intl.DateTimeFormat("he-u-ca-hebrew", { day: "numeric", month: "long" });
+  function hebrewDay(i) {
+    const [y, m, d] = store.start;
+    const date = new Date(y, m, d + i);
+    const parts = hebFmt.formatToParts(date);
+    const dayRaw = parts.find(p => p.type === "day").value;
+    const monthRaw = parts.find(p => p.type === "month").value;
+    const dayText = /^\d+$/.test(dayRaw) ? heb(Number(dayRaw)) : dayRaw;
+    return { day: dayText, month: monthRaw };
+  }
+
+  function dayButtons(ex) {
+    let html = "";
+    for (let i = 0; i < DAYS; i++) {
+      const hd = hebrewDay(i);
+      html += `<button class="day ${store[ex.id][i] ? "on" : ""}" data-ex="${ex.id}" data-i="${i}">${hd.day}<br>${hd.month}</button>`;
+    }
+    return html;
+  }
+
+  function render() {
+    document.getElementById("root").innerHTML = EX.map(ex => `
+      <section class="block">
+        <img class="title" src="${ex.img}" alt="${ex.name}">
+        <div class="desc">${ex.desc}</div>
+        <div class="grid">${dayButtons(ex)}</div>
+      </section>`).join("");
+    renderProgress();
+  }
+
+  function renderProgress() {
+    let totalDone = 0;
+    document.getElementById("bars").innerHTML = EX.map(ex => {
+      const done = store[ex.id].filter(Boolean).length;
+      totalDone += done;
+      const pct = Math.round((done / DAYS) * 100);
+      return `<div class="bar-row">
+        <span class="lbl">${ex.name}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${ex.color}"></div></div>
+        <span class="pct">${pct}%</span>
+      </div>`;
+    }).join("");
+    const totalPct = Math.round((totalDone / (DAYS * EX.length)) * 100);
+    document.getElementById("total").textContent = totalPct + "% מהיעד";
+  }
+
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => t.classList.remove("show"), 2800);
+  }
+
+  document.getElementById("root").addEventListener("click", e => {
+    const btn = e.target.closest(".day");
+    if (!btn) return;
+    const id = btn.dataset.ex, i = Number(btn.dataset.i);
+    store[id][i] = !store[id][i];
+    btn.classList.toggle("on", store[id][i]);
+    save();
+    renderProgress();
+    if (store[id][i]) toast(cheerFor(i));
+  });
+
+  save();
+  render();
+</script>
+</body>
+</html>
